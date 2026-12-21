@@ -13,27 +13,82 @@ function setLocalHash(hash) {
   if(location.hash===hash)return;
   try{history.replaceState(null,'',hash)}catch(e){location.hash=hash}
 }
+// Keep the full frame visible until playback is requested. Native controls
+// remain available without JavaScript and take over as soon as play begins.
+videos.forEach((v,n)=>{
+  const stage=document.createElement('div'),start=document.createElement('button');
+  stage.className='film-stage';
+  start.type='button';
+  start.className='film-start';
+  start.setAttribute('aria-label','播放'+reels[n].querySelector('h3').textContent);
+  start.innerHTML='<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#09272a" fill-opacity=".59" stroke="white" stroke-width="1.65"/><path d="m26 20 19 12-19 12z" fill="white"/></svg>';
+  v.before(stage);stage.append(v,start);
+  v.controls=false;
+  function release(){
+    const focused=document.activeElement===start;
+    start.hidden=true;v.controls=true;
+    if(focused)v.focus({preventScroll:true});
+  }
+  start.addEventListener('click',()=>{
+    release();
+    v.play().catch(()=>{if(!reels[n].hidden)v.focus({preventScroll:true})});
+  });
+  v.addEventListener('play',release);
+  v.addEventListener('error',release);
+});
+const filters=all('.film-filter button');
+const mediaRoot=document.getElementById('film');
+const narrow=window.matchMedia('(max-width:1024px)');
+const positionReadout=document.querySelector('.film-arrows output');
+const available=()=>picks.filter(p=>!p.hidden);
+let current=0;
 function alignRail() {
-  const landscape=window.matchMedia('(max-width:1024px)').matches;
-  playlist.setAttribute('aria-orientation',landscape?'horizontal':'vertical');
-  if (!landscape) return;
-  const active=playlist.querySelector('[aria-selected=true]');
-  if (!active)return;
+  playlist.setAttribute('aria-orientation',narrow.matches?'horizontal':'vertical');
+  const active=picks[current];
   const r=active.getBoundingClientRect(),box=playlist.getBoundingClientRect();
-  if(r.right>box.right||r.left<box.left)playlist.scrollLeft+=r.left-box.left-(box.width-r.width)/2;
+  if(narrow.matches){
+    if(r.right>box.right+.5||r.left<box.left-.5)playlist.scrollLeft+=r.left-box.left-(box.width-r.width)/2;
+  }else if(r.top<box.top-.5||r.bottom>box.bottom+.5){
+    playlist.scrollTop+=r.top-box.top-(box.height-r.height)/2;
+  }
 }
-function selectFilm(index,fromUser=false,scroll=false) {
-  picks.forEach((tab,i)=>{
+function filterFilms(key){
+  filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===key)));
+  picks.forEach(p=>p.hidden=key!=='all'&&p.dataset.group!==key);
+  playlist.scrollLeft=playlist.scrollTop=0;
+}
+function selectFilm(index,{write=false,focus=false,scroll=false}={}){
+  const tab=picks[index];
+  if(!tab)return;
+  if(tab.hidden)filterFilms('all');
+  current=index;
+  picks.forEach((item,i)=>{
     if(i!==index&&!videos[i].paused)videos[i].pause();
-    tab.setAttribute('aria-selected',String(i===index));
-    tab.tabIndex=i===index?0:-1;
+    item.setAttribute('aria-selected',String(i===index));
+    item.tabIndex=i===index?0:-1;
     reels[i].hidden=i!==index;
   });
-  const label=document.querySelector('.film-arrows output');
-  label.textContent=(index+1)+' / '+picks.length;
-  if(fromUser){setLocalHash(picks[index].hash);picks[index].focus({preventScroll:true})}
+  const v=videos[index];
+  if(v.dataset.poster&&!v.poster)v.poster=v.dataset.poster;
+  const subset=available();
+  positionReadout.textContent=(subset.indexOf(tab)+1)+' / '+subset.length;
+  if(write)setLocalHash(tab.hash);
+  if(focus)tab.focus({preventScroll:true});
   alignRail();
-  if(scroll)document.querySelector('#film').scrollIntoView({behavior:'instant',block:'start'});
+  if(scroll)mediaRoot.scrollIntoView({behavior:'instant',block:'start'});
+}
+filters.forEach(btn=>btn.addEventListener('click',()=>{
+  filterFilms(btn.dataset.category);
+  const next=picks[current].hidden?picks.findIndex(p=>!p.hidden):current;
+  selectFilm(next,{write:true});
+}));
+function move(delta,focus=false){
+  const subset=available();
+  let i=subset.indexOf(picks[current]);
+  if(delta==='Home')i=0;
+  else if(delta==='End')i=subset.length-1;
+  else i=(i+delta+subset.length)%subset.length;
+  selectFilm(picks.indexOf(subset[i]),{write:true,focus});
 }
 function seekFilm(n,i) {
   const v=videos[n],at=Number(seekButtons[n][i].dataset.second);
@@ -44,17 +99,13 @@ function seekFilm(n,i) {
 picks.forEach((tab,i)=>{
   tab.addEventListener('click',e=>{
     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
-    e.preventDefault();
-    selectFilm(i,true);
+    e.preventDefault();selectFilm(i,{write:true,focus:true});
   });
   tab.addEventListener('keydown',e=>{
-    const dir={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1}[e.key];
-    let next=i;
-    if(dir)next=(i+dir+picks.length)%picks.length;
-    else if(e.key==='Home')next=0;
-    else if(e.key==='End')next=picks.length-1;
-    else if(e.key!==' '&&e.key!=='Enter')return;
-    e.preventDefault();selectFilm(next,true);
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    const dir={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1,Home:'Home',End:'End'}[e.key];
+    if(dir!==undefined){e.preventDefault();move(dir,true)}
+    else if(e.key===' '||e.key==='Enter'){e.preventDefault();selectFilm(i,{write:true,focus:true})}
   });
 });
 videos.forEach((v,n)=>{
@@ -75,11 +126,18 @@ videos.forEach((v,n)=>{
 });
 function fromHash() {
  const index=picks.findIndex(tab=>tab.hash===location.hash);
- if(index>=0)selectFilm(index,false,true);
+ if(index>=0)selectFilm(index,{scroll:true});
 }
 window.addEventListener('hashchange',fromHash);
 window.addEventListener('resize',alignRail);
 selectFilm(0);fromHash();
+// The browser's own anchor handling can run after a deferred script.
+window.addEventListener('load',()=>{
+  if(picks[current].hash===location.hash){
+    const top=mediaRoot.getBoundingClientRect().top;
+    if(top<0&&top>-620)mediaRoot.scrollIntoView({behavior:'instant',block:'start'});
+  }
+},{once:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)videos.forEach(v=>v.pause())});
 const watcher=new IntersectionObserver(entries=>entries.forEach(entry=>{
  const media=entry.target;
@@ -88,8 +146,4 @@ const watcher=new IntersectionObserver(entries=>entries.forEach(entry=>{
  if(bounds.width===0||bounds.height===0||bounds.bottom<=0||bounds.right<=0||bounds.top>=innerHeight||bounds.left>=innerWidth)media.pause();
 }),{threshold:0});
 videos.forEach(el=>watcher.observe(el));
-all('[data-relative]').forEach(btn=>btn.addEventListener('click',()=>{
- const active=picks.findIndex(p=>p.getAttribute('aria-selected')==='true');
- const next=(active+Number(btn.dataset.relative)+picks.length)%picks.length;
- selectFilm(next,false,false);setLocalHash(picks[next].hash);
-}));
+all('[data-relative]').forEach(btn=>btn.addEventListener('click',()=>move(Number(btn.dataset.relative))));

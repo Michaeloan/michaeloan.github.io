@@ -1,0 +1,102 @@
+/* Match the portfolio type and palette while accommodating both frame sizes. */
+.watch-solar{display:inline-flex;align-items:center;align-self:flex-start;gap:.45em;min-height:42px;color:#075c54;font-weight:600;text-decoration:none;width:fit-content}
+.watch-solar:hover{text-decoration:underline}
+.movie-panel .cover-art img:first-child{object-position:61% 50%}
+.movie-panel .cover-art img:nth-child(2){object-position:45% 50%}
+.movie-panel .cover-art img:last-of-type{object-position:50% 50%}
+.film-filter{display:flex;align-items:center;gap:clamp(20px,2.8vw,52px);border-bottom:1px solid #b6c6be;margin-top:1.18rem}
+.film-filter button{font-size:1rem;position:relative;display:flex;gap:.48em;align-items:baseline;padding:9px 0 12px;color:#425c58;white-space:nowrap}
+.film-filter button span{font:normal .88rem/1.2 var(--sans);color:#536960;font-variant-numeric:tabular-nums}
+.film-filter button[aria-pressed=true],.film-filter button:hover{color:#006458}
+.film-filter button[aria-pressed=true]{font-weight:700}
+.film-filter button[aria-pressed=true]::after{content:"";height:3px;background:#08736a;position:absolute;inset:auto 0 -1px}
+.film-filter button[aria-pressed=true] span{color:inherit}
+.film-section .screen{margin-top:24px;gap:clamp(24px,3vw,50px);grid-template-columns:minmax(0,1fr) clamp(270px,24vw,355px);align-items:start}
+#film .features{min-width:0;align-self:start}
+#film .pick small{font-size:.875rem}
+#film .pick img{object-position:50% 45%}
+#film .pick strong{font-size:clamp(.97rem,1.12vw,1.12rem)}
+#film .pick:focus-visible{outline-offset:-3px}
+#film .pick time{font-size:.85rem}
+.film .research-link{margin-left:1.5em}
+.film .chapters span,.film .frames span{font-size:.9rem}
+.film .chapters time{font-size:.83rem}
+#film .wide{display:flex;flex-direction:column;gap:18px;align-items:stretch}
+#film .wide video{width:100%;aspect-ratio:16/9;height:auto;max-height:none;object-fit:contain;background:#0b1b20}
+#film .wide .chapters img{aspect-ratio:16/9}
+#film .wide .film-copy{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.2fr);grid-template-rows:auto auto 1fr auto;grid-template-areas:"tag head" "name cuts" "intro cuts" "open cuts";column-gap:clamp(20px,2vw,34px);align-items:start}
+#film .wide .number{grid-area:tag;margin:0 0 .36rem}
+#film .wide h3{grid-area:name;font-size:clamp(1.68rem,2.1vw,2.2rem)}
+#film .wide p{grid-area:intro;font-size:1rem;line-height:1.75;margin:.65em 0 0}
+#film .wide .frames{grid-area:head;border:0;padding:0 0 .78rem}
+#film .wide .chapters{grid-area:cuts;align-self:start}
+#film .wide .video-file{grid-area:open;margin-top:12px;justify-self:start}
+@media(min-width:1025px){
+  #film .playlist{display:flex;flex-direction:column;height:0;min-height:100%;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#699890 #dfe4de;border-top:0;overscroll-behavior:auto;padding-right:9px}
+  #film .pick{flex-shrink:0;padding:11px 0 11px 10px;gap:12px}
+  #film .pick[aria-selected=true]{box-shadow:inset 3px 0 #12665f}
+  #film .pick img{width:31%;aspect-ratio:1.57;height:auto}
+  #film .pick span{min-width:0}
+  #film .pick time{padding-right:6px}
+  #film .film:not(.wide) video{width:100%;max-height:min(76svh,795px);background:#10292c}
+  #film .film:not(.wide){gap:clamp(22px,2.45vw,46px)}
+}
+@media(min-width:1025px) and (max-width:1220px){
+  #film .wide .film-copy{grid-template-columns:1fr 1fr;gap:0 20px}
+  #film .wide .chapters{grid-template-columns:1fr 1fr;gap:10px 16px}
+  #film .wide .chapters span{font-size:.875rem}
+  #film .wide .chapters time{display:none}
+  #film .film:not(.wide){grid-template-columns:36% minmax(0,1fr)}
+}
+@media(max-width:1024px){
+  #film .screen{gap:18px}
+  #film .playlist{width:100%;padding:0 0 7px}
+  #film .pick{flex-basis:calc((100% - 60px)/5)}
+  #film .pick img{aspect-ratio:1.66;height:auto}
+  #film .pick time{top:auto;bottom:43px}
+  #film .pick span{display:block}
+  #film .pick small{display:none}
+  #film .pick[aria-selected=true]{background:none}
+  #film .wide .chapters span{font-size:.875rem}
+}
+@media(max-width:820px){
+  #film .wide .film-copy{display:block}
+  #film .wide .frames{padding-top:15px}
+  #film .wide p{margin-bottom:5px}
+}
+@media(max-width:680px){
+  #film .film-filter{margin-top:12px;gap:0;justify-content:space-between}
+  #film .film-filter button{font-size:.91rem;min-height:44px;align-items:center;padding:8px 0}
+  #film .film-filter button span{display:none}
+  #film .screen{margin-top:16px;gap:14px}
+  #film .playlist{gap:10px;scroll-snap-type:x proximity}
+  #film .pick{flex-basis:calc((100% - 20px)/3);padding-bottom:5px}
+  #film .pick strong{overflow-wrap:anywhere}
+  #film .pick strong{font-size:.88rem}
+  #film .pick time{top:auto;bottom:34px;font-size:.8rem}
+  #film .pick img{margin:0 0 4px}
+  #film .film{gap:15px}
+  #film .film-copy .number{margin-bottom:.2rem}
+  #film .film:not(.wide) video{height:auto;width:100%;max-height:none;aspect-ratio:9/16}
+  #film .film:not(.wide) .film-stage{width:min(100%,34svh);margin:auto}
+  #film .chapters span{font-size:.875rem}
+  #film .chapters time{font-size:.8rem}
+  #film .film-copy .video-file{min-height:40px;padding-block:5px}
+  #film .wide .frames{padding:12px 0}
+  #film .wide .film-copy p{margin-top:9px;line-height:1.75}
+  #film .film-arrows{top:62px}
+}
+@media(max-width:345px){
+  #film .film-filter button{font-size:.875rem}
+  #film .film-filter{flex-wrap:wrap;gap:4px}
+  #film .chapters{grid-template-columns:1fr 1fr}
+}
+
+.film-stage{position:relative;min-width:0;align-self:center;width:100%}
+.film-start{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center}
+.film-start svg{width:clamp(48px,4.5vw,68px);height:auto;filter:drop-shadow(0 2px 6px #0003)}
+.film-start:hover circle,.film-start:focus-visible circle{fill-opacity:.82}
+.film-stage:has(.film-start:focus-visible){outline:3px solid #f69851;outline-offset:3px}
+@media(max-width:1024px) and (min-width:681px){#film .film-arrows{top:64px}}
+@media(max-width:360px){#film .pick strong{font-size:.875rem}#film .pick img{min-height:55px}#film .pick{flex-basis:calc((100% - 16px)/3)}#film .playlist{gap:8px}#film .pick time{bottom:auto;top:30px}}
+@media(max-height:525px) and (orientation:landscape){#film .film:not(.wide) .film-stage{width:min(100%,46svh)}}
