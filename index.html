@@ -13,6 +13,27 @@
 <link rel="stylesheet" href="projects.css">
 <link rel="stylesheet" href="studio.css">
 <link rel="stylesheet" href="catalog.css">
+<script>
+/* A visitor can click a visible clip before its deferred player has loaded. */
+(() => {
+  const pending = new Map();
+  function remember(event) {
+    const control = event.target.closest('button[data-cut], button[data-second], button.variant, button.play-part, a[data-whole]');
+    if (!control || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.button !== 0) return;
+    event.preventDefault();
+    event.stopPropagation();
+    pending.set(control.matches('.variant') ? 'variant' : 'play', control);
+  }
+  document.addEventListener('click', remember, true);
+  document.addEventListener('DOMContentLoaded', () => {
+    document.removeEventListener('click', remember, true);
+    for (const control of pending.values()) {
+      if (control.isConnected && !control.closest('[hidden]')) control.click();
+    }
+    pending.clear();
+  }, {once: true});
+})();
+</script>
 <script src="app.js" defer></script>
 <script src="projects.js" defer></script>
 <script src="catalog.js" defer></script>
