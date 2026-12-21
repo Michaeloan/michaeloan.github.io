@@ -6,8 +6,13 @@ body{background:var(--paper)}
 header .brand{letter-spacing:-.035em}
 .hero .covers{background-color:#082525}
 .hero .selector button[aria-pressed=true]:after{border-color:#ffca97}
-.hero .identity h1{color:#fffefa}
-.hero .roman{color:#fbf7e9}
+.hero .identity h1{
+ color:#fffefa;font:normal 400 clamp(4.7rem,8.1vw,8.7rem)/1.04 Georgia,"Times New Roman",serif;
+ letter-spacing:-.048em;margin:0 0 0 -.035em;width:fit-content
+}
+@media(max-width:780px){.hero .identity h1{font-size:clamp(2.9rem,15vw,5.3rem)}}
+@media(orientation:landscape) and (max-height:520px){.hero .identity h1{font-size:clamp(3rem,12.4svh,4.6rem)}}
+
 .hero nav a:focus-visible,.quick-nav a:focus-visible{outline-offset:4px}
 .cover-art{isolation:isolate}
 .work-index .work-link:focus-visible{outline:3px solid #c55f2c}
