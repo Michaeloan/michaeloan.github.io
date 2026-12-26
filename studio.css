@@ -21,9 +21,6 @@ header .brand{letter-spacing:-.035em}
 .cover-caption svg{color:var(--pine);transition:transform .24s}
 .work-link:hover .cover-caption svg{transform:translate(3px,-4px)}
 .work-link:hover .cover-caption strong{color:var(--pine)}
-.tools-panel .cover-art{background:#dbe3db}
-.tools-panel .cover-art img{transition:transform .35s ease}
-.work-link.tools-panel:hover .print-c{transform:translate(-50%,-2.5%) rotate(0)}
 /* A small fixed table of contents, appearing only after the cover has scrolled away. */
 .quick-nav{position:fixed;top:0;inset-inline:0;z-index:8;background:#fbfaf6f7;backdrop-filter:blur(18px);border-bottom:1px solid var(--line);visibility:hidden;transform:translateY(-100%);transition:transform .23s ease,visibility .23s}
 .quick-nav.revealed{visibility:visible;transform:none}

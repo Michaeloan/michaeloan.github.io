@@ -146,12 +146,14 @@ body:not(.album-page) header{min-height:clamp(64px,8.8svh,95px)}
 .work-link{display:block;text-decoration:none;min-width:0}
 .cover-art{width:100%;aspect-ratio:1.79;position:relative;isolation:isolate;overflow:hidden}
 .cover-art img{height:100%;width:100%;object-fit:cover;transition:transform .55s cubic-bezier(.16,1,.3,1)}
-.tools-panel .cover-art{background:#d8ded4}
-.tools-panel img{width:auto;height:88%;position:absolute;left:50%;object-fit:contain;box-shadow:0 6px 19px #19373229;top:6%}
-.tools-panel .print-a{transform:translate(-143%,4%) rotate(-9deg);height:81%;top:8%}
-.tools-panel .print-b{transform:translate(41%,4%) rotate(9deg);height:81%;top:8%}
-.tools-panel .print-c{transform:translate(-50%,0) rotate(-1.25deg);height:90%;top:5%}
-.tools-panel:hover .print-c{transform:translate(-50%,-3%) rotate(1.5deg)}
+.tools-panel .cover-art{background:linear-gradient(145deg,#dfe8e2,#b9cfc4)}
+.tools-panel img{position:absolute;object-position:left bottom;border-radius:clamp(3px,.45vw,8px);box-shadow:0 6px 16px #10292230,0 0 0 1px #183e3a1c}
+.tools-panel .project-data{width:60%;height:74%;left:4.5%;top:6.5%}
+.tools-panel .project-review{width:65.5%;height:72%;right:4.5%;bottom:6.5%;object-position:51% bottom}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+.tools-panel:is(:hover,:focus-visible) .project-data{transform:translate(-1.5%,-2%)}
+.tools-panel:is(:hover,:focus-visible) .project-review{transform:translate(1.5%,2%)}
+}
 .photo-panel .cover-art{background:#9e9d89}
 .photo-panel img{object-position:50% 55%}
 .photo-panel:hover img,.movie-panel:hover img{transform:scale(1.042)}
@@ -210,8 +212,8 @@ body:not(.album-page) header{min-height:clamp(64px,8.8svh,95px)}
 }
 @media(max-width:1199px){
 .cover-art{aspect-ratio:1.5}
-.tools-panel .print-a{transform:translate(-133%,3%) rotate(-8deg)}
-.tools-panel .print-b{transform:translate(32%,3%) rotate(8deg)}
+.tools-panel .project-data{width:60%;height:70%}
+.tools-panel .project-review{width:62.5%;height:68%}
 .cover-caption{gap:10px}
 .hero .identity h1{font-size:78px}
 .back-to-index{right:7px;width:41px}
@@ -222,9 +224,8 @@ body:not(.album-page) header{min-height:clamp(64px,8.8svh,95px)}
 .pick[aria-selected=true]{background:none}
 .hero .identity h1{font-size:4.65rem}
 .cover-art{aspect-ratio:1.14}
-.tools-panel .print-a{transform:translate(-116%,5%) rotate(-10deg)}
-.tools-panel .print-b{transform:translate(11%,5%) rotate(10deg)}
-.tools-panel .print-c{height:82%;top:9%}
+.tools-panel .project-data{width:65%;height:60%;left:5%;top:9%}
+.tools-panel .project-review{width:60%;height:62%;right:5%;bottom:9%}
 .cover-caption{padding-top:13px}
 .cover-caption strong{font-size:1.17rem}
 .cover-caption span{font-size:.88rem}
@@ -264,9 +265,9 @@ body:not(.album-page) header{min-height:69px}
 .hero .selector button:before{content:"";position:absolute;inset:-6px -4px}
 .work-index{padding:24px 0 29px}
 .cover-art{aspect-ratio:.8}
-.tools-panel .print-a{transform:translate(-96%,6%) rotate(-8deg);height:68%;top:13%}
-.tools-panel .print-b{transform:translate(-4%,6%) rotate(8deg);height:68%;top:13%}
-.tools-panel .print-c{height:72%;top:14%;transform:translate(-50%,0) rotate(-3deg)}
+.tools-panel img{box-shadow:0 3px 9px #10292230,0 0 0 .5px #183e3a1c}
+.tools-panel .project-data{width:79%;height:41%;left:7%;top:6%;object-position:9% bottom}
+.tools-panel .project-review{width:79%;height:49%;right:7%;bottom:6%}
 .photo-panel img{object-position:58% center}
 .movie-panel .cover-art{display:block}
 .movie-panel .cover-art img{display:none}
@@ -326,6 +327,8 @@ footer.wrap .brand span{display:none}
 .hero .scene{padding:5px 0 19px}
 .hero .selector button{width:48px;height:30px}
 .cover-art{aspect-ratio:1.45}
+.tools-panel .project-data{width:61%;height:68%;left:4.5%;top:7%;object-position:left bottom}
+.tools-panel .project-review{width:62%;height:67%;right:4.5%;bottom:7%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
